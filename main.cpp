@@ -1,35 +1,62 @@
 // Testing quicksort algorithm
 
 #include <iostream>
-#include <vector>
+#include <stack>
+#include <utility>
 
-#include "quicksort.h"
+// #include "quicksort.h"
 
 using namespace std;
 
+int partition(int arr[],int low, int high)
+{
+    int pivot=arr[high];
+    int i=low-1;
+    for (int j=low;j<high;j++)
+    {
+        if (pivot>arr[j])
+        {
+            i++;
+            swap(arr[j],arr[i]);
+        }
+    }
+    swap(arr[i+1],arr[high]);
+    return i+1;
+}
+
+void quicksort_rec(int arr[],int low, int high)
+{
+    if (low<high)
+    {
+        int pivotindex=partition(arr, low, high);
+
+        quicksort_rec(arr,low,pivotindex-1);
+        quicksort_rec(arr,pivotindex+1,high);
+    }
+
+}
+
+
+void print_arr(int arr[], int n)
+{
+    for (int i=0; i<n; i++)
+        cout<<arr[i]<<" ";
+
+    cout<<endl;
+}
+
+
 int main()
 {
-    vector<int> arr1 = {2, 5, 3, 10, 8, 12, 4};
-    vector<int> arr2 = {2, 5, 3, 10, 8, 12, 4};
+    int n;
+    cin>>n;
+    int niza[n];
 
-    cout<<"Sorting array 1: ";
-    print_array(arr1);
+    for (int i=0; i<n; i++)
+        cin>>niza[n];
+    
+    quicksort_rec(niza, 0, n-1);
 
-    quicksort_recursion(arr1, 0, arr1.size() - 1);
-
-    cout<<"Sorted array: ";
-    print_array(arr1);
-
-    cout<<"-------------\n";
-
-    cout<<"Sorting array 2: ";
-    print_array(arr2);
-
-    quicqsort_iterative(arr2, 0, arr2.size()-1);
-
-    cout<<"Sorted array: ";
-    print_array(arr2);
-
-
+    print_arr(niza, n);
     return 0;
 }
